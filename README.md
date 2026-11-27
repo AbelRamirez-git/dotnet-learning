@@ -1,44 +1,31 @@
-# 🟣 C# & .NET Learning Path — Abel Ramirez
+# C# and .NET | Learning Path
 
-Repositorio donde documento de forma progresiva mi aprendizaje de **C# y el ecosistema .NET**, desde fundamentos hasta desarrollo de APIs y buenas prácticas de ingeniería de software.
+Practical learning repository for Systems Engineering studies, with an emphasis on backend development and software testing.
 
-## 🗺️ Ruta
+**Current status:** learning roadmap; executable solutions are not yet published. Completed exercises will be linked here only after implementation and verification.
 
-1. Fundamentos de C#
-2. Programación Orientada a Objetos
-3. Colecciones y excepciones
-4. LINQ
-5. Delegados y eventos
-6. Programación asíncrona
-7. .NET y CLR
-8. ASP.NET Core
-9. Web APIs / REST
-10. Entity Framework Core
-11. Testing
-12. Arquitectura y buenas prácticas
+## Learning roadmap
 
-## 📁 Estructura
+| Stage | Deliverable | Status |
+|---|---|---|
+| 01 | C# fundamentals, input validation, control flow | Planned |
+| 02 | Classes, interfaces, encapsulation and exceptions | Planned |
+| 03 | Collections, generics and LINQ | Planned |
+| 04 | Unit testing with xUnit | Planned |
+| 05 | Async/await, tasks and HTTP | Planned |
+| 06 | ASP.NET Core Web API, HTTP and OpenAPI | Planned |
+| 07 | Entity Framework Core and migrations | Planned |
+| 08 | Integration tests and CI | Planned |
 
-```text
-dotnet-learning/
-├── 01-fundamentos/
-├── 02-poo/
-├── 03-colecciones/
-├── 04-excepciones/
-├── 05-linq/
-├── 06-async/
-├── 07-dotnet/
-├── 08-aspnet-core/
-├── 09-web-api/
-├── 10-entity-framework/
-└── 11-testing/
-```
+## First practical assignment
 
-## 🎯 Objetivo
+Build a console-based quality inspection register with synthetic batch identifiers, inspection results, acceptance criteria and a summary of approved/rejected batches. Validate inputs and explain decisions in a README. Then add tests for boundary values and rejected inputs.
 
-Convertir el conocimiento teórico en código ejecutable, documentado y verificable, construyendo progresivamente las competencias necesarias para un rol junior de desarrollo backend con C#/.NET.
+The long-term project is a quality control API, inspired by industrial quality work, using only fictional data. Do not publish company-specific processes or records.
 
-## 👤 Autor
+## Related work
 
-**Abel Ramirez Munar**  
-Estudiante de Ingeniería de Sistemas | C# / .NET en formación
+- [Personal finance application](https://github.com/AbelRamirez-git/finanzas-personales)
+- [Software QA portfolio](https://github.com/AbelRamirez-git/qa-portafolio)
+
+Abel Ramirez Munar — Systems Engineering student. This is a learning roadmap, not a claim of .NET professional experience.
