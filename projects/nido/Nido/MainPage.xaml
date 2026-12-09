@@ -1,0 +1,482 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" xmlns:models="clr-namespace:Nido.Models" xmlns:vm="clr-namespace:Nido.ViewModels" x:Class="Nido.MainPage" BackgroundColor="{AppThemeBinding Light=#F4F7F5, Dark=#111C19}" Shell.NavBarIsVisible="False">
+  <Grid Padding="14,12,14,8" RowDefinitions="Auto,*" RowSpacing="10">
+    <VerticalStackLayout Grid.Row="0" Spacing="4">
+      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+        <Label Text="Nido" FontSize="27" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#183F35, Dark=#E7F4EB}"/>
+        <Button Text="Menú" Clicked="OnAbrirMenuDisenoClicked" BackgroundColor="{AppThemeBinding Light=#08786A, Dark=#08786A}" TextColor="White" CornerRadius="12" MinimumHeightRequest="44" Padding="14,8" x:Name="AbrirMenuDisenoButton" Grid.Column="1"/>
+      </Grid>
+      <Label Text="Resumen" FontSize="15" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#087066, Dark=#79D6B9}" x:Name="SeccionDisenoLabel"/>
+      <Label x:Name="ContadorLabel" x:DataType="vm:MainPageViewModel" Text="{Binding Contador}" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#183F35, Dark=#E7F4EB}" FontSize="13"/>
+      <Label x:Name="EstadoGeneralLabel" x:DataType="vm:MainPageViewModel" Text="{Binding EstadoGeneral}" TextColor="{AppThemeBinding Light=#4D6359, Dark=#B3C9BD}" FontSize="12"/>
+      <Label x:Name="MensajeLabel" Text="Edita tus tareas o consulta la agenda." TextColor="{AppThemeBinding Light=#087066, Dark=#79D6B9}" FontSize="12"/>
+    </VerticalStackLayout>
+    <Grid Grid.Row="1">
+      <!-- Nido v1.1: estadisticas calculadas a partir de SQLite. -->
+      <ScrollView x:Name="DashboardPanel" x:DataType="vm:MainPageViewModel">
+        <VerticalStackLayout Spacing="14" Padding="0,0,0,26">
+          <Label Text="Resumen de tu hogar" FontSize="23" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#183F35, Dark=#E7F4EB}"/>
+          <Label Text="Datos reales de tus tareas e historial. No modifica los registros." FontSize="12" TextColor="{AppThemeBinding Light=#4D6359, Dark=#B3C9BD}"/>
+          <Button Text="Actualizar resumen" Command="{Binding ActualizarResumenCommand}" HorizontalOptions="Start" BackgroundColor="{AppThemeBinding Light=#08786A, Dark=#08786A}" TextColor="White" CornerRadius="10" MinimumHeightRequest="44" Padding="10,8" FontSize="13"/>
+          <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="10">
+            <Border Grid.Row="0" Grid.Column="0" BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1C2C27}" Padding="14">
+              <Border.Stroke>
+                <SolidColorBrush Color="{AppThemeBinding Light=#D9E4DD, Dark=#355247}"/>
+              </Border.Stroke>
+              <Border.StrokeShape>
+                <RoundRectangle CornerRadius="16"/>
+              </Border.StrokeShape>
+              <VerticalStackLayout Spacing="4">
+                <Label Text="Tareas activas" FontSize="12" TextColor="{AppThemeBinding Light=#4D6359, Dark=#B3C9BD}"/>
+                <Label x:Name="DashboardPendientesLabel" Text="{Binding Resumen.Pendientes}" FontSize="30" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#183F35, Dark=#E7F4EB}"/>
+              </VerticalStackLayout>
+            </Border>
+            <Border Grid.Row="0" Grid.Column="1" BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1C2C27}" Padding="14">
+              <Border.Stroke>
+                <SolidColorBrush Color="{AppThemeBinding Light=#D9E4DD, Dark=#355247}"/>
+              </Border.Stroke>
+              <Border.StrokeShape>
+                <RoundRectangle CornerRadius="16"/>
+              </Border.StrokeShape>
+              <VerticalStackLayout Spacing="4">
+                <Label Text="Vencidas" FontSize="12" TextColor="{AppThemeBinding Light=#4D6359, Dark=#B3C9BD}"/>
+                <Label x:Name="DashboardVencidasLabel" Text="{Binding Resumen.Vencidas}" FontSize="30" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#A64B08, Dark=#FFCB87}"/>
+              </VerticalStackLayout>
+            </Border>
+            <Border Grid.Row="1" Grid.Column="0" BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1C2C27}" Padding="14">
+              <Border.Stroke>
+                <SolidColorBrush Color="{AppThemeBinding Light=#D9E4DD, Dark=#355247}"/>
+              </Border.Stroke>
+              <Border.StrokeShape>
+                <RoundRectangle CornerRadius="16"/>
+              </Border.StrokeShape>
+              <VerticalStackLayout Spacing="4">
+                <Label Text="Programadas hoy" FontSize="12" TextColor="{AppThemeBinding Light=#4D6359, Dark=#B3C9BD}"/>
+                <Label x:Name="DashboardHoyLabel" Text="{Binding Resumen.Hoy}" FontSize="30" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#183F35, Dark=#E7F4EB}"/>
+              </VerticalStackLayout>
+            </Border>
+            <Border Grid.Row="1" Grid.Column="1" BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1C2C27}" Padding="14">
+              <Border.Stroke>
+                <SolidColorBrush Color="{AppThemeBinding Light=#D9E4DD, Dark=#355247}"/>
+              </Border.Stroke>
+              <Border.StrokeShape>
+                <RoundRectangle CornerRadius="16"/>
+              </Border.StrokeShape>
+              <VerticalStackLayout Spacing="4">
+                <Label Text="Limpiezas en 30 días" FontSize="12" TextColor="{AppThemeBinding Light=#4D6359, Dark=#B3C9BD}"/>
+                <Label x:Name="DashboardCompletadasLabel" Text="{Binding Resumen.Completadas}" FontSize="30" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#087066, Dark=#79D6B9}"/>
+              </VerticalStackLayout>
+            </Border>
+          </Grid>
+          <Border BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1C2C27}" Padding="14">
+            <Border.Stroke>
+              <SolidColorBrush Color="{AppThemeBinding Light=#D9E4DD, Dark=#355247}"/>
+            </Border.Stroke>
+            <Border.StrokeShape>
+              <RoundRectangle CornerRadius="16"/>
+            </Border.StrokeShape>
+            <VerticalStackLayout Spacing="7">
+              <Label Text="Tiempo dedicado (últimos 30 días)" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#183F35, Dark=#E7F4EB}"/>
+              <Label x:Name="DashboardTiempoLabel" Text="{Binding Resumen.Tiempo}" FontSize="20" TextColor="{AppThemeBinding Light=#087066, Dark=#79D6B9}"/>
+              <Label x:Name="DashboardPromedioLabel" Text="{Binding Resumen.Promedio}" FontSize="12" TextColor="{AppThemeBinding Light=#4D6359, Dark=#B3C9BD}"/>
+            </VerticalStackLayout>
+          </Border>
+          <Border BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1C2C27}" Padding="14">
+            <Border.Stroke>
+              <SolidColorBrush Color="{AppThemeBinding Light=#D9E4DD, Dark=#355247}"/>
+            </Border.Stroke>
+            <Border.StrokeShape>
+              <RoundRectangle CornerRadius="16"/>
+            </Border.StrokeShape>
+            <VerticalStackLayout Spacing="8">
+              <Label Text="Actividad de los últimos 7 días" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#183F35, Dark=#E7F4EB}"/>
+              <Label x:Name="DashboardSemanalLabel" Text="{Binding Resumen.Semanal}" FontSize="13" LineBreakMode="WordWrap" TextColor="{AppThemeBinding Light=#4D6359, Dark=#B3C9BD}"/>
+            </VerticalStackLayout>
+          </Border>
+          <Border BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1C2C27}" Padding="14">
+            <Border.Stroke>
+              <SolidColorBrush Color="{AppThemeBinding Light=#D9E4DD, Dark=#355247}"/>
+            </Border.Stroke>
+            <Border.StrokeShape>
+              <RoundRectangle CornerRadius="16"/>
+            </Border.StrokeShape>
+            <VerticalStackLayout Spacing="8">
+              <Label Text="Tareas que requieren atención" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#183F35, Dark=#E7F4EB}"/>
+              <Label Text="Vencidas y programadas para los próximos 7 días" FontSize="12" TextColor="{AppThemeBinding Light=#4D6359, Dark=#B3C9BD}"/>
+              <Label x:Name="DashboardProximasLabel" Text="{Binding Resumen.Proximas}" FontSize="13" TextColor="{AppThemeBinding Light=#183F35, Dark=#E7F4EB}" LineBreakMode="WordWrap"/>
+            </VerticalStackLayout>
+          </Border>
+          <Border BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1C2C27}" Padding="14">
+            <Border.Stroke>
+              <SolidColorBrush Color="{AppThemeBinding Light=#D9E4DD, Dark=#355247}"/>
+            </Border.Stroke>
+            <Border.StrokeShape>
+              <RoundRectangle CornerRadius="16"/>
+            </Border.StrokeShape>
+            <VerticalStackLayout Spacing="8">
+              <Label Text="Habitaciones más atendidas (30 días)" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#183F35, Dark=#E7F4EB}"/>
+              <Label x:Name="DashboardHabitacionesLabel" Text="{Binding Resumen.Habitaciones}" FontSize="13" TextColor="{AppThemeBinding Light=#4D6359, Dark=#B3C9BD}" LineBreakMode="WordWrap"/>
+            </VerticalStackLayout>
+          </Border>
+          <Label x:Name="DashboardActualizadoLabel" Text="{Binding EstadoResumen}" FontSize="11" TextColor="{AppThemeBinding Light=#4D6359, Dark=#B3C9BD}"/>
+        </VerticalStackLayout>
+      </ScrollView>
+      <Grid x:Name="PendientesPanel" IsVisible="False" RowDefinitions="Auto,Auto,*" RowSpacing="8">
+        <Button Text="Ocultar formulario" Clicked="OnAlternarFormularioDisenoClicked" BackgroundColor="{AppThemeBinding Light=#E4F1EB, Dark=#263E35}" TextColor="{AppThemeBinding Light=#183F35, Dark=#E7F4EB}" CornerRadius="10" MinimumHeightRequest="44" Padding="10,8" x:Name="FormularioDisenoButton" Grid.Row="0"/>
+        <Border Grid.Row="1" StrokeThickness="1" BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1C2C27}" Padding="12" x:Name="FormularioDisenoBorder">
+          <Border.Stroke>
+            <SolidColorBrush Color="{AppThemeBinding Light=#D9E4DD, Dark=#355247}"/>
+          </Border.Stroke>
+          <Border.StrokeShape>
+            <RoundRectangle CornerRadius="16"/>
+          </Border.StrokeShape>
+          <VerticalStackLayout Spacing="8">
+            <Label x:Name="FormularioTituloLabel" Text="Nueva tarea" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#183F35, Dark=#E7F4EB}" FontSize="16"/>
+            <Entry x:Name="NombreEntry" Placeholder="Nombre de la tarea" ClearButtonVisibility="WhileEditing" TextColor="{AppThemeBinding Light=#183F35, Dark=#E7F4EB}" BackgroundColor="{AppThemeBinding Light=#F2F6F3, Dark=#14251F}" PlaceholderColor="{AppThemeBinding Light=#536B60, Dark=#A3B9AB}"/>
+            <Picker x:Name="HabitacionPicker" Title="Selecciona una habitación" TextColor="{AppThemeBinding Light=#183F35, Dark=#E7F4EB}" BackgroundColor="{AppThemeBinding Light=#F2F6F3, Dark=#14251F}" TitleColor="{AppThemeBinding Light=#536B60, Dark=#A3B9AB}"/>
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+              <VerticalStackLayout Grid.Column="0" Spacing="2">
+                <Label Text="Fecha programada" FontSize="12" TextColor="{AppThemeBinding Light=#4D6359, Dark=#B3C9BD}"/>
+                <DatePicker x:Name="FechaPicker" Format="dd/MM/yyyy" TextColor="{AppThemeBinding Light=#183F35, Dark=#E7F4EB}" BackgroundColor="{AppThemeBinding Light=#F2F6F3, Dark=#14251F}"/>
+              </VerticalStackLayout>
+              <VerticalStackLayout Grid.Column="1" Spacing="2">
+                <Label Text="Repetir cada (días)" FontSize="12" TextColor="{AppThemeBinding Light=#4D6359, Dark=#B3C9BD}"/>
+                <Entry x:Name="FrecuenciaEntry" Text="0" Keyboard="Numeric" TextColor="{AppThemeBinding Light=#183F35, Dark=#E7F4EB}" BackgroundColor="{AppThemeBinding Light=#F2F6F3, Dark=#14251F}" PlaceholderColor="{AppThemeBinding Light=#536B60, Dark=#A3B9AB}"/>
+              </VerticalStackLayout>
+            </Grid>
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto" ColumnSpacing="8" RowSpacing="8">
+              <Button x:Name="GuardarButton" Text="Agregar tarea" Clicked="OnAgregarClicked" BackgroundColor="{AppThemeBinding Light=#08786A, Dark=#08786A}" TextColor="White" CornerRadius="10" MinimumHeightRequest="44" Padding="10,8" FontSize="13" Grid.Row="0" Grid.Column="0"/>
+              <Button x:Name="CancelarEdicionButton" Text="Cancelar edición" Clicked="OnCancelarEdicionClicked" IsVisible="False" BackgroundColor="{AppThemeBinding Light=#E8EDE9, Dark=#303D37}" TextColor="{AppThemeBinding Light=#183F35, Dark=#E7F4EB}" CornerRadius="10" MinimumHeightRequest="44" Padding="10,8" FontSize="13" Grid.Row="0" Grid.Column="1"/>
+            </Grid>
+          </VerticalStackLayout>
+        </Border>
+        <CollectionView Grid.Row="2" x:Name="TareasView" x:DataType="vm:MainPageViewModel" ItemsSource="{Binding Tareas}" SelectionMode="None">
+          <CollectionView.EmptyView>
+            <Label Text="No hay tareas pendientes." Margin="0,18" HorizontalTextAlignment="Center" TextColor="{AppThemeBinding Light=#4D6359, Dark=#B3C9BD}"/>
+          </CollectionView.EmptyView>
+          <CollectionView.ItemTemplate>
+            <DataTemplate x:DataType="models:TareaHogar">
+              <Border BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1C2C27}" Padding="12" Margin="0,0,0,10">
+                <Border.Stroke>
+                  <SolidColorBrush Color="{AppThemeBinding Light=#D9E4DD, Dark=#355247}"/>
+                </Border.Stroke>
+                <Border.StrokeShape>
+                  <RoundRectangle CornerRadius="16"/>
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="5">
+                  <Label Text="{Binding Nombre}" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#183F35, Dark=#E7F4EB}" FontSize="16"/>
+                  <Label Text="{Binding Habitacion}" TextColor="{AppThemeBinding Light=#4D6359, Dark=#B3C9BD}"/>
+                  <Label Text="{Binding ResumenFecha}" TextColor="{AppThemeBinding Light=#087066, Dark=#79D6B9}" FontSize="12"/>
+                  <Label Text="{Binding EstadoFecha}" TextColor="{AppThemeBinding Light=#087066, Dark=#79D6B9}" FontAttributes="Bold" FontSize="12"/>
+                  <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="8" RowSpacing="8">
+                    <Button Text="Hecho" Clicked="OnCompletarClicked" CommandParameter="{Binding .}" BackgroundColor="{AppThemeBinding Light=#D9F0E7, Dark=#234A3C}" TextColor="{AppThemeBinding Light=#185D48, Dark=#A0E7C9}" CornerRadius="10" MinimumHeightRequest="44" Padding="10,8" FontSize="13" Grid.Row="0" Grid.Column="0"/>
+                    <Button Text="Cronometrar" Clicked="OnCronometrarTareaClicked" CommandParameter="{Binding .}" BackgroundColor="{AppThemeBinding Light=#FFF1D5, Dark=#4B3924}" TextColor="{AppThemeBinding Light=#734A16, Dark=#FFD69A}" CornerRadius="10" MinimumHeightRequest="44" Padding="10,8" FontSize="13" Grid.Row="0" Grid.Column="1"/>
+                    <Button Text="Editar" Clicked="OnEditarClicked" CommandParameter="{Binding .}" BackgroundColor="{AppThemeBinding Light=#E6EBFC, Dark=#293852}" TextColor="{AppThemeBinding Light=#263F88, Dark=#C3D4FF}" CornerRadius="10" MinimumHeightRequest="44" Padding="10,8" FontSize="13" Grid.Row="1" Grid.Column="0"/>
+                    <Button Text="Eliminar" Clicked="OnEliminarClicked" CommandParameter="{Binding .}" BackgroundColor="{AppThemeBinding Light=#FCE7E6, Dark=#512E32}" TextColor="{AppThemeBinding Light=#932B2B, Dark=#FFC5C1}" CornerRadius="10" MinimumHeightRequest="44" Padding="10,8" FontSize="13" Grid.Row="1" Grid.Column="1"/>
+                  </Grid>
+                </VerticalStackLayout>
+              </Border>
+            </DataTemplate>
+          </CollectionView.ItemTemplate>
+        </CollectionView>
+      </Grid>
+      <CollectionView x:Name="HistorialView" x:DataType="vm:MainPageViewModel" ItemsSource="{Binding Historial}" IsVisible="False" SelectionMode="None">
+        <CollectionView.Header>
+          <Label Text="Limpiezas realizadas (ordenadas de más reciente a más antigua)" FontSize="13" TextColor="{AppThemeBinding Light=#4D6359, Dark=#B3C9BD}" Margin="0,0,0,10"/>
+        </CollectionView.Header>
+        <CollectionView.EmptyView>
+          <Label Text="Todavía no hay limpiezas registradas." HorizontalTextAlignment="Center" TextColor="{AppThemeBinding Light=#4D6359, Dark=#B3C9BD}"/>
+        </CollectionView.EmptyView>
+        <CollectionView.ItemTemplate>
+          <DataTemplate x:DataType="models:RegistroLimpieza">
+            <Border BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1C2C27}" Padding="12" Margin="0,0,0,10">
+              <Border.Stroke>
+                <SolidColorBrush Color="{AppThemeBinding Light=#D9E4DD, Dark=#355247}"/>
+              </Border.Stroke>
+              <Border.StrokeShape>
+                <RoundRectangle CornerRadius="16"/>
+              </Border.StrokeShape>
+              <VerticalStackLayout Spacing="5">
+                <Label Text="{Binding NombreTarea}" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#183F35, Dark=#E7F4EB}" FontSize="16"/>
+                <Label Text="{Binding Habitacion}" TextColor="{AppThemeBinding Light=#4D6359, Dark=#B3C9BD}"/>
+                <Label Text="{Binding Resumen}" TextColor="{AppThemeBinding Light=#087066, Dark=#79D6B9}" FontSize="12"/>
+              </VerticalStackLayout>
+            </Border>
+          </DataTemplate>
+        </CollectionView.ItemTemplate>
+      </CollectionView>
+      <CollectionView x:Name="AgendaView" x:DataType="vm:MainPageViewModel" ItemsSource="{Binding Agenda}" IsVisible="False" SelectionMode="None">
+        <CollectionView.Header>
+          <Label Text="Tareas vencidas y próximas fechas en los siguientes 14 días. Las tareas sin fecha no aparecen aquí." TextColor="{AppThemeBinding Light=#4D6359, Dark=#B3C9BD}" FontSize="13" Margin="0,0,0,10"/>
+        </CollectionView.Header>
+        <CollectionView.EmptyView>
+          <Label Text="No hay tareas programadas en este período." HorizontalTextAlignment="Center" TextColor="{AppThemeBinding Light=#4D6359, Dark=#B3C9BD}"/>
+        </CollectionView.EmptyView>
+        <CollectionView.ItemTemplate>
+          <DataTemplate x:DataType="models:TareaHogar">
+            <Border BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1C2C27}" Padding="12" Margin="0,0,0,10">
+              <Border.Stroke>
+                <SolidColorBrush Color="{AppThemeBinding Light=#D9E4DD, Dark=#355247}"/>
+              </Border.Stroke>
+              <Border.StrokeShape>
+                <RoundRectangle CornerRadius="16"/>
+              </Border.StrokeShape>
+              <VerticalStackLayout Spacing="5">
+                <Label Text="{Binding Nombre}" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#183F35, Dark=#E7F4EB}" FontSize="16"/>
+                <Label Text="{Binding Habitacion}" TextColor="{AppThemeBinding Light=#4D6359, Dark=#B3C9BD}"/>
+                <Label Text="{Binding ResumenFecha}" TextColor="{AppThemeBinding Light=#087066, Dark=#79D6B9}" FontSize="12"/>
+                <Label Text="{Binding EstadoFecha}" TextColor="{AppThemeBinding Light=#087066, Dark=#79D6B9}" FontAttributes="Bold"/>
+              </VerticalStackLayout>
+            </Border>
+          </DataTemplate>
+        </CollectionView.ItemTemplate>
+      </CollectionView>
+      <!-- Calendario mensual y tareas del dia seleccionado -->
+      <Grid x:Name="CalendarioPanel" IsVisible="False" RowDefinitions="Auto,Auto,Auto,Auto,*" RowSpacing="8">
+        <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+          <Button Grid.Column="0" Text="‹" Clicked="OnMesAnteriorClicked" BackgroundColor="{AppThemeBinding Light=#E4F1EB, Dark=#263E35}" TextColor="{AppThemeBinding Light=#183F35, Dark=#E7F4EB}" CornerRadius="10" MinimumHeightRequest="44" Padding="10,8" FontSize="13"/>
+          <Label Grid.Column="1" x:Name="MesCalendarioLabel" FontSize="18" FontAttributes="Bold" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" TextColor="{AppThemeBinding Light=#183F35, Dark=#E7F4EB}"/>
+          <Button Grid.Column="2" Text="›" Clicked="OnMesSiguienteClicked" BackgroundColor="{AppThemeBinding Light=#E4F1EB, Dark=#263E35}" TextColor="{AppThemeBinding Light=#183F35, Dark=#E7F4EB}" CornerRadius="10" MinimumHeightRequest="44" Padding="10,8" FontSize="13"/>
+        </Grid>
+        <Grid Grid.Row="1" ColumnDefinitions="*,*,*,*,*,*,*">
+          <Label Grid.Column="0" Text="L" HorizontalTextAlignment="Center" TextColor="{AppThemeBinding Light=#4D6359, Dark=#B3C9BD}"/>
+          <Label Grid.Column="1" Text="M" HorizontalTextAlignment="Center" TextColor="{AppThemeBinding Light=#4D6359, Dark=#B3C9BD}"/>
+          <Label Grid.Column="2" Text="X" HorizontalTextAlignment="Center" TextColor="{AppThemeBinding Light=#4D6359, Dark=#B3C9BD}"/>
+          <Label Grid.Column="3" Text="J" HorizontalTextAlignment="Center" TextColor="{AppThemeBinding Light=#4D6359, Dark=#B3C9BD}"/>
+          <Label Grid.Column="4" Text="V" HorizontalTextAlignment="Center" TextColor="{AppThemeBinding Light=#4D6359, Dark=#B3C9BD}"/>
+          <Label Grid.Column="5" Text="S" HorizontalTextAlignment="Center" TextColor="{AppThemeBinding Light=#4D6359, Dark=#B3C9BD}"/>
+          <Label Grid.Column="6" Text="D" HorizontalTextAlignment="Center" TextColor="{AppThemeBinding Light=#4D6359, Dark=#B3C9BD}"/>
+        </Grid>
+        <CollectionView Grid.Row="2" x:Name="CalendarioDiasView" HeightRequest="290" SelectionMode="None">
+          <CollectionView.ItemsLayout>
+            <GridItemsLayout Orientation="Vertical" Span="7" HorizontalItemSpacing="2" VerticalItemSpacing="3"/>
+          </CollectionView.ItemsLayout>
+          <CollectionView.ItemTemplate>
+            <DataTemplate x:DataType="models:DiaCalendario">
+              <VerticalStackLayout Spacing="1">
+                <Button Text="{Binding Numero}" HeightRequest="35" MinimumWidthRequest="26" Padding="0" FontSize="13" CornerRadius="6" IsEnabled="{Binding Habilitado}" TextColor="{Binding ColorTexto}" BackgroundColor="{Binding ColorFondo}" CommandParameter="{Binding .}" Clicked="OnDiaCalendarioClicked" MinimumHeightRequest="0"/>
+                <Label Text="{Binding Marca}" TextColor="{AppThemeBinding Light=#087066, Dark=#79D6B9}" FontSize="10" HorizontalTextAlignment="Center"/>
+              </VerticalStackLayout>
+            </DataTemplate>
+          </CollectionView.ItemTemplate>
+        </CollectionView>
+        <Label Grid.Row="3" x:Name="DiaSeleccionadoLabel" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#183F35, Dark=#E7F4EB}"/>
+        <CollectionView Grid.Row="4" x:Name="CalendarioTareasView" SelectionMode="None">
+          <CollectionView.EmptyView>
+            <Label Text="No hay tareas programadas para este día." TextColor="{AppThemeBinding Light=#4D6359, Dark=#B3C9BD}" HorizontalTextAlignment="Center"/>
+          </CollectionView.EmptyView>
+          <CollectionView.ItemTemplate>
+            <DataTemplate x:DataType="models:TareaHogar">
+              <Border BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1C2C27}" Padding="10" Margin="0,0,0,6">
+                <Border.Stroke>
+                  <SolidColorBrush Color="{AppThemeBinding Light=#D9E4DD, Dark=#355247}"/>
+                </Border.Stroke>
+                <Border.StrokeShape>
+                  <RoundRectangle CornerRadius="16"/>
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="2">
+                  <Label Text="{Binding Nombre}" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#183F35, Dark=#E7F4EB}"/>
+                  <Label Text="{Binding Habitacion}" TextColor="{AppThemeBinding Light=#4D6359, Dark=#B3C9BD}" FontSize="12"/>
+                </VerticalStackLayout>
+              </Border>
+            </DataTemplate>
+          </CollectionView.ItemTemplate>
+        </CollectionView>
+      </Grid>
+      <!-- Gestión de habitaciones personalizadas -->
+      <Grid x:Name="HabitacionesPanel" IsVisible="False" RowDefinitions="Auto,Auto,Auto,*" RowSpacing="10">
+        <Label Grid.Row="0" Text="Habitaciones de tu hogar" FontAttributes="Bold" FontSize="18" TextColor="{AppThemeBinding Light=#183F35, Dark=#E7F4EB}"/>
+        <Border Grid.Row="1" BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1C2C27}" Padding="12">
+          <Border.Stroke>
+            <SolidColorBrush Color="{AppThemeBinding Light=#D9E4DD, Dark=#355247}"/>
+          </Border.Stroke>
+          <Border.StrokeShape>
+            <RoundRectangle CornerRadius="16"/>
+          </Border.StrokeShape>
+          <VerticalStackLayout Spacing="8">
+            <Label x:Name="HabitacionFormularioLabel" Text="Agregar habitación" TextColor="{AppThemeBinding Light=#183F35, Dark=#E7F4EB}" FontAttributes="Bold"/>
+            <Entry x:Name="HabitacionNombreEntry" Placeholder="Ejemplo: Patio o Lavandería" ClearButtonVisibility="WhileEditing" TextColor="{AppThemeBinding Light=#183F35, Dark=#E7F4EB}" BackgroundColor="{AppThemeBinding Light=#F2F6F3, Dark=#14251F}" PlaceholderColor="{AppThemeBinding Light=#536B60, Dark=#A3B9AB}"/>
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto" ColumnSpacing="8" RowSpacing="8">
+              <Button x:Name="GuardarHabitacionButton" Text="Agregar habitación" Clicked="OnGuardarHabitacionClicked" BackgroundColor="{AppThemeBinding Light=#08786A, Dark=#08786A}" TextColor="White" CornerRadius="10" MinimumHeightRequest="44" Padding="10,8" FontSize="13" Grid.Row="0" Grid.Column="0"/>
+              <Button x:Name="CancelarHabitacionButton" Text="Cancelar" IsVisible="False" Clicked="OnCancelarHabitacionClicked" BackgroundColor="{AppThemeBinding Light=#E8EDE9, Dark=#303D37}" TextColor="{AppThemeBinding Light=#183F35, Dark=#E7F4EB}" CornerRadius="10" MinimumHeightRequest="44" Padding="10,8" FontSize="13" Grid.Row="0" Grid.Column="1"/>
+            </Grid>
+          </VerticalStackLayout>
+        </Border>
+        <Label Grid.Row="2" Text="Puedes cambiar nombres. Para eliminar, la habitación no debe tener tareas activas. El historial se conserva." FontSize="12" TextColor="{AppThemeBinding Light=#4D6359, Dark=#B3C9BD}"/>
+        <CollectionView Grid.Row="3" x:Name="HabitacionesView" SelectionMode="None">
+          <CollectionView.ItemTemplate>
+            <DataTemplate x:DataType="models:HabitacionHogar">
+              <Border BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1C2C27}" Padding="12" Margin="0,0,0,8">
+                <Border.Stroke>
+                  <SolidColorBrush Color="{AppThemeBinding Light=#D9E4DD, Dark=#355247}"/>
+                </Border.Stroke>
+                <Border.StrokeShape>
+                  <RoundRectangle CornerRadius="16"/>
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="6">
+                  <Label Text="{Binding Nombre}" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#183F35, Dark=#E7F4EB}"/>
+                  <Grid ColumnDefinitions="*,*" RowDefinitions="Auto" ColumnSpacing="8" RowSpacing="8">
+                    <Button Text="Renombrar" CommandParameter="{Binding .}" Clicked="OnRenombrarHabitacionClicked" BackgroundColor="{AppThemeBinding Light=#E6EBFC, Dark=#293852}" TextColor="{AppThemeBinding Light=#263F88, Dark=#C3D4FF}" CornerRadius="10" MinimumHeightRequest="44" Padding="10,8" FontSize="13" Grid.Row="0" Grid.Column="0"/>
+                    <Button Text="Eliminar" CommandParameter="{Binding .}" Clicked="OnEliminarHabitacionClicked" BackgroundColor="{AppThemeBinding Light=#FCE7E6, Dark=#512E32}" TextColor="{AppThemeBinding Light=#932B2B, Dark=#FFC5C1}" CornerRadius="10" MinimumHeightRequest="44" Padding="10,8" FontSize="13" Grid.Row="0" Grid.Column="1"/>
+                  </Grid>
+                </VerticalStackLayout>
+              </Border>
+            </DataTemplate>
+          </CollectionView.ItemTemplate>
+        </CollectionView>
+      </Grid>
+      <!-- Temporizador: el tiempo se guarda cuando registras la limpieza. -->
+      <ScrollView x:Name="TemporizadorPanel" IsVisible="False">
+        <VerticalStackLayout Spacing="14" Padding="0,0,0,20">
+          <Label Text="Temporizador de limpieza" FontSize="20" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#183F35, Dark=#E7F4EB}"/>
+          <Label Text="Elige una tarea activa. Puedes pausar y reanudar." TextColor="{AppThemeBinding Light=#4D6359, Dark=#B3C9BD}" FontSize="12"/>
+          <Border BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1C2C27}" Padding="14">
+            <Border.Stroke>
+              <SolidColorBrush Color="{AppThemeBinding Light=#D9E4DD, Dark=#355247}"/>
+            </Border.Stroke>
+            <Border.StrokeShape>
+              <RoundRectangle CornerRadius="16"/>
+            </Border.StrokeShape>
+            <VerticalStackLayout Spacing="12">
+              <Label Text="Tarea que vas a realizar" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#183F35, Dark=#E7F4EB}"/>
+              <Picker x:Name="TemporizadorTareaPicker" Title="Selecciona una tarea" ItemDisplayBinding="{Binding Nombre}" SelectedIndexChanged="OnTemporizadorTareaCambiada" TextColor="{AppThemeBinding Light=#183F35, Dark=#E7F4EB}" BackgroundColor="{AppThemeBinding Light=#F2F6F3, Dark=#14251F}" TitleColor="{AppThemeBinding Light=#536B60, Dark=#A3B9AB}"/>
+              <Label Text="Duración objetivo (minutos)" TextColor="{AppThemeBinding Light=#4D6359, Dark=#B3C9BD}" FontSize="12"/>
+              <Entry x:Name="TemporizadorMinutosEntry" Keyboard="Numeric" Text="15" Placeholder="Ejemplo: 15" TextColor="{AppThemeBinding Light=#183F35, Dark=#E7F4EB}" BackgroundColor="{AppThemeBinding Light=#F2F6F3, Dark=#14251F}" PlaceholderColor="{AppThemeBinding Light=#536B60, Dark=#A3B9AB}"/>
+              <Label x:Name="TemporizadorRestanteLabel" Text="00:15:00" FontSize="44" FontAttributes="Bold" HorizontalTextAlignment="Center" TextColor="{AppThemeBinding Light=#087066, Dark=#79D6B9}"/>
+              <Label x:Name="TemporizadorTranscurridoLabel" Text="Tiempo real: 00:00:00" FontSize="14" HorizontalTextAlignment="Center" TextColor="{AppThemeBinding Light=#4D6359, Dark=#B3C9BD}"/>
+              <ProgressBar x:Name="TemporizadorProgreso" Progress="0" ProgressColor="{AppThemeBinding Light=#087066, Dark=#79D6B9}"/>
+              <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="8" RowSpacing="8">
+                <Button Text="Iniciar / Reanudar" Clicked="OnTemporizadorIniciarClicked" BackgroundColor="{AppThemeBinding Light=#08786A, Dark=#08786A}" TextColor="White" CornerRadius="10" MinimumHeightRequest="44" Padding="10,8" FontSize="13" Grid.Row="0" Grid.Column="0"/>
+                <Button Text="Pausar" Clicked="OnTemporizadorPausarClicked" BackgroundColor="{AppThemeBinding Light=#E4F1EB, Dark=#263E35}" TextColor="{AppThemeBinding Light=#183F35, Dark=#E7F4EB}" CornerRadius="10" MinimumHeightRequest="44" Padding="10,8" FontSize="13" Grid.Row="0" Grid.Column="1"/>
+                <Button Text="Reiniciar" Clicked="OnTemporizadorReiniciarClicked" BackgroundColor="{AppThemeBinding Light=#FCE7E6, Dark=#512E32}" TextColor="{AppThemeBinding Light=#932B2B, Dark=#FFC5C1}" CornerRadius="10" MinimumHeightRequest="44" Padding="10,8" FontSize="13" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"/>
+              </Grid>
+              <Button Text="Finalizar y registrar limpieza" Clicked="OnTemporizadorFinalizarClicked" BackgroundColor="{AppThemeBinding Light=#D9F0E7, Dark=#234A3C}" TextColor="{AppThemeBinding Light=#185D48, Dark=#A0E7C9}" CornerRadius="10" MinimumHeightRequest="44" Padding="10,8" FontSize="13"/>
+              <Label x:Name="TemporizadorEstadoLabel" Text="Selecciona la tarea para empezar." FontSize="12" TextColor="{AppThemeBinding Light=#4D6359, Dark=#B3C9BD}"/>
+            </VerticalStackLayout>
+          </Border>
+          <Label Text="Si cierras Nido, la sesión de cronómetro no se guarda. El historial se registra al pulsar Finalizar. El cronómetro no emite alarmas del sistema." FontSize="12" TextColor="{AppThemeBinding Light=#4D6359, Dark=#B3C9BD}"/>
+        </VerticalStackLayout>
+      </ScrollView>
+      <!-- Respaldos: exportación JSON y restauración segura. -->
+      <ScrollView x:Name="RespaldosPanel" IsVisible="False">
+        <VerticalStackLayout Spacing="14" Padding="0,0,0,28">
+          <Label Text="Copias de seguridad" FontSize="20" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#183F35, Dark=#E7F4EB}"/>
+          <Label Text="Protege tareas, historial, habitaciones y vínculos del plano. El calendario y la agenda se reconstruyen desde las tareas." FontSize="13" TextColor="{AppThemeBinding Light=#4D6359, Dark=#B3C9BD}"/>
+          <Border BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1C2C27}" Padding="14">
+            <Border.Stroke>
+              <SolidColorBrush Color="{AppThemeBinding Light=#D9E4DD, Dark=#355247}"/>
+            </Border.Stroke>
+            <Border.StrokeShape>
+              <RoundRectangle CornerRadius="16"/>
+            </Border.StrokeShape>
+            <VerticalStackLayout Spacing="12">
+              <Label Text="1. Crear un respaldo" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#183F35, Dark=#E7F4EB}"/>
+              <Label Text="Exporta un archivo .json con todos los registros actuales. Guárdalo en otro disco o nube para protegerlo ante pérdida del equipo." FontSize="12" TextColor="{AppThemeBinding Light=#4D6359, Dark=#B3C9BD}"/>
+              <Button Text="Crear respaldo JSON" Clicked="OnExportarRespaldoClicked" BackgroundColor="{AppThemeBinding Light=#08786A, Dark=#08786A}" TextColor="White" CornerRadius="10" MinimumHeightRequest="44" Padding="10,8" FontSize="13"/>
+              <Label Text="2. Restaurar un respaldo" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#183F35, Dark=#E7F4EB}"/>
+              <Label Text="Selecciona un archivo JSON de Nido. Antes de reemplazar tus datos, Nido creará automáticamente un respaldo de seguridad y pedirá confirmación." FontSize="12" TextColor="{AppThemeBinding Light=#4D6359, Dark=#B3C9BD}"/>
+              <Button Text="Seleccionar y restaurar JSON" Clicked="OnRestaurarRespaldoClicked" BackgroundColor="{AppThemeBinding Light=#FFF0DC, Dark=#4B3924}" TextColor="{AppThemeBinding Light=#734A16, Dark=#FFD69A}" CornerRadius="10" MinimumHeightRequest="44" Padding="10,8" FontSize="13"/>
+            </VerticalStackLayout>
+          </Border>
+          <Label x:Name="RespaldoEstadoLabel" Text="Todavía no has realizado un respaldo desde esta versión." TextColor="{AppThemeBinding Light=#087066, Dark=#79D6B9}" FontSize="13" LineBreakMode="WordWrap"/>
+          <Label Text="Importante: en Windows los archivos se guardan en Documentos/Nido_Respaldos/Datos. En Android se crea una copia local y se abre el menú para compartirla fuera de la aplicación." FontSize="12" TextColor="{AppThemeBinding Light=#4D6359, Dark=#B3C9BD}"/>
+        </VerticalStackLayout>
+      </ScrollView>
+      <!-- Plano: 6 zonas pulsables, vinculadas a habitaciones de SQLite -->
+      <ScrollView x:Name="PlanoPanel" IsVisible="False">
+        <VerticalStackLayout Spacing="12" Padding="0,0,0,16">
+          <Label Text="Plano de tu apartamento" FontSize="18" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#183F35, Dark=#E7F4EB}"/>
+          <Label Text="Pulsa una zona del plano. Si el nombre de tu habitación es distinto, puedes asociarla usando el selector inferior." FontSize="12" TextColor="{AppThemeBinding Light=#4D6359, Dark=#B3C9BD}"/>
+          <Border BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1C2C27}" Padding="6">
+            <Border.Stroke>
+              <SolidColorBrush Color="{AppThemeBinding Light=#D9E4DD, Dark=#355247}"/>
+            </Border.Stroke>
+            <Border.StrokeShape>
+              <RoundRectangle CornerRadius="16"/>
+            </Border.StrokeShape>
+            <Grid x:Name="MapaContenedor" HeightRequest="420" MaximumWidthRequest="800" HorizontalOptions="Fill" SizeChanged="OnMapaSizeChanged">
+              <Image Source="plano_nido.png" Aspect="Fill"/>
+              <AbsoluteLayout>
+                <Button Text="Dorm. 2" CommandParameter="dormitorio_2" Clicked="OnZonaPlanoClicked" FontSize="10" Padding="1" BackgroundColor="#CC0F766E" TextColor="White" CornerRadius="8" AbsoluteLayout.LayoutBounds="0.17,0.23,0.19,0.09" AbsoluteLayout.LayoutFlags="All"/>
+                <Button Text="Dorm. 3" CommandParameter="dormitorio_3" Clicked="OnZonaPlanoClicked" FontSize="10" Padding="1" BackgroundColor="#CC0F766E" TextColor="White" CornerRadius="8" AbsoluteLayout.LayoutBounds="0.49,0.23,0.19,0.09" AbsoluteLayout.LayoutFlags="All"/>
+                <Button Text="Sala" CommandParameter="sala" Clicked="OnZonaPlanoClicked" FontSize="10" Padding="1" BackgroundColor="#CC0F766E" TextColor="White" CornerRadius="8" AbsoluteLayout.LayoutBounds="0.79,0.30,0.17,0.09" AbsoluteLayout.LayoutFlags="All"/>
+                <Button Text="Dorm. Ppal." CommandParameter="dormitorio_principal" Clicked="OnZonaPlanoClicked" FontSize="10" Padding="1" BackgroundColor="#CC0F766E" TextColor="White" CornerRadius="8" AbsoluteLayout.LayoutBounds="0.14,0.73,0.22,0.09" AbsoluteLayout.LayoutFlags="All"/>
+                <Button Text="Baño" CommandParameter="bano" Clicked="OnZonaPlanoClicked" FontSize="10" Padding="1" BackgroundColor="#CC0F766E" TextColor="White" CornerRadius="8" AbsoluteLayout.LayoutBounds="0.40,0.78,0.15,0.09" AbsoluteLayout.LayoutFlags="All"/>
+                <Button Text="Cocina" CommandParameter="cocina" Clicked="OnZonaPlanoClicked" FontSize="10" Padding="1" BackgroundColor="#CC0F766E" TextColor="White" CornerRadius="8" AbsoluteLayout.LayoutBounds="0.73,0.79,0.18,0.09" AbsoluteLayout.LayoutFlags="All"/>
+              </AbsoluteLayout>
+            </Grid>
+          </Border>
+          <Border BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1C2C27}" Padding="12">
+            <Border.Stroke>
+              <SolidColorBrush Color="{AppThemeBinding Light=#D9E4DD, Dark=#355247}"/>
+            </Border.Stroke>
+            <Border.StrokeShape>
+              <RoundRectangle CornerRadius="16"/>
+            </Border.StrokeShape>
+            <VerticalStackLayout Spacing="8">
+              <Label x:Name="PlanoZonaLabel" Text="Selecciona una zona del plano" FontSize="16" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#183F35, Dark=#E7F4EB}"/>
+              <Label Text="Habitación asociada" FontSize="12" TextColor="{AppThemeBinding Light=#4D6359, Dark=#B3C9BD}"/>
+              <Picker x:Name="PlanoHabitacionPicker" Title="Elige una habitación" TextColor="{AppThemeBinding Light=#183F35, Dark=#E7F4EB}" BackgroundColor="{AppThemeBinding Light=#F2F6F3, Dark=#14251F}" TitleColor="{AppThemeBinding Light=#536B60, Dark=#A3B9AB}"/>
+              <Grid ColumnDefinitions="*,*" RowDefinitions="Auto" ColumnSpacing="8" RowSpacing="8">
+                <Button Text="Guardar vínculo" Clicked="OnVincularZonaPlanoClicked" BackgroundColor="{AppThemeBinding Light=#08786A, Dark=#08786A}" TextColor="White" CornerRadius="10" MinimumHeightRequest="44" Padding="10,8" FontSize="13" Grid.Row="0" Grid.Column="0"/>
+                <Button Text="Desvincular" Clicked="OnDesvincularZonaPlanoClicked" BackgroundColor="{AppThemeBinding Light=#E8EDE9, Dark=#303D37}" TextColor="{AppThemeBinding Light=#183F35, Dark=#E7F4EB}" CornerRadius="10" MinimumHeightRequest="44" Padding="10,8" FontSize="13" Grid.Row="0" Grid.Column="1"/>
+              </Grid>
+              <Label x:Name="PlanoResumenLabel" Text="Elige una zona para consultar sus tareas." FontSize="12" TextColor="{AppThemeBinding Light=#4D6359, Dark=#B3C9BD}"/>
+              <Button Text="Crear tarea en esta habitación" Clicked="OnNuevaTareaDesdePlanoClicked" BackgroundColor="{AppThemeBinding Light=#D9F0E7, Dark=#234A3C}" TextColor="{AppThemeBinding Light=#185D48, Dark=#A0E7C9}" CornerRadius="10" MinimumHeightRequest="44" Padding="10,8" FontSize="13"/>
+            </VerticalStackLayout>
+          </Border>
+          <Label Text="Tareas activas de esta zona" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#183F35, Dark=#E7F4EB}" FontSize="16"/>
+          <CollectionView x:Name="PlanoTareasView" SelectionMode="None" HeightRequest="240">
+            <CollectionView.EmptyView>
+              <Label Text="No hay tareas en esta zona o todavía no está asociada." TextColor="{AppThemeBinding Light=#4D6359, Dark=#B3C9BD}" HorizontalTextAlignment="Center"/>
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+              <DataTemplate x:DataType="models:TareaHogar">
+                <Border BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1C2C27}" Padding="10" Margin="0,0,0,8">
+                  <Border.Stroke>
+                    <SolidColorBrush Color="{AppThemeBinding Light=#D9E4DD, Dark=#355247}"/>
+                  </Border.Stroke>
+                  <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="16"/>
+                  </Border.StrokeShape>
+                  <VerticalStackLayout Spacing="3">
+                    <Label Text="{Binding Nombre}" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#183F35, Dark=#E7F4EB}"/>
+                    <Label Text="{Binding ResumenFecha}" FontSize="12" TextColor="{AppThemeBinding Light=#4D6359, Dark=#B3C9BD}"/>
+                    <Label Text="{Binding EstadoFecha}" FontSize="12" TextColor="{AppThemeBinding Light=#087066, Dark=#79D6B9}"/>
+                  </VerticalStackLayout>
+                </Border>
+              </DataTemplate>
+            </CollectionView.ItemTemplate>
+          </CollectionView>
+        </VerticalStackLayout>
+      </ScrollView>
+    </Grid>
+    <ScrollView IsVisible="False" ZIndex="10" BackgroundColor="{AppThemeBinding Light=#F4F7F5, Dark=#111C19}" x:Name="MenuDisenoPanel" Grid.Row="1">
+      <VerticalStackLayout Padding="2,4,2,18" Spacing="10">
+        <Label Text="Explorar Nido" FontSize="24" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#183F35, Dark=#E7F4EB}"/>
+        <Label Text="Selecciona una sección para continuar." FontSize="13" TextColor="{AppThemeBinding Light=#4D6359, Dark=#B3C9BD}"/>
+        <Label Text="Planificación" FontAttributes="Bold" FontSize="13" TextColor="{AppThemeBinding Light=#4D6359, Dark=#B3C9BD}" Margin="0,8,0,0"/>
+        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="8" RowSpacing="8">
+          <Button Text="Resumen" Clicked="OnVerDashboardClicked" BackgroundColor="{AppThemeBinding Light=#E4F1EB, Dark=#263E35}" TextColor="{AppThemeBinding Light=#183F35, Dark=#E7F4EB}" CornerRadius="10" MinimumHeightRequest="44" Padding="10,8" FontSize="13" x:Name="NavDisenoResumen" Grid.Row="0" Grid.Column="0"/>
+          <Button Text="Pendientes" Clicked="OnVerPendientesClicked" BackgroundColor="{AppThemeBinding Light=#E4F1EB, Dark=#263E35}" TextColor="{AppThemeBinding Light=#183F35, Dark=#E7F4EB}" CornerRadius="10" MinimumHeightRequest="44" Padding="10,8" FontSize="13" x:Name="NavDisenoPendientes" Grid.Row="0" Grid.Column="1"/>
+          <Button Text="Agenda" Clicked="OnVerAgendaClicked" BackgroundColor="{AppThemeBinding Light=#E4F1EB, Dark=#263E35}" TextColor="{AppThemeBinding Light=#183F35, Dark=#E7F4EB}" CornerRadius="10" MinimumHeightRequest="44" Padding="10,8" FontSize="13" x:Name="NavDisenoAgenda" Grid.Row="1" Grid.Column="0"/>
+          <Button Text="Calendario" Clicked="OnVerCalendarioClicked" BackgroundColor="{AppThemeBinding Light=#E4F1EB, Dark=#263E35}" TextColor="{AppThemeBinding Light=#183F35, Dark=#E7F4EB}" CornerRadius="10" MinimumHeightRequest="44" Padding="10,8" FontSize="13" x:Name="NavDisenoCalendario" Grid.Row="1" Grid.Column="1"/>
+        </Grid>
+        <Label Text="Tu hogar" FontAttributes="Bold" FontSize="13" TextColor="{AppThemeBinding Light=#4D6359, Dark=#B3C9BD}" Margin="0,8,0,0"/>
+        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="8" RowSpacing="8">
+          <Button Text="Habitaciones" Clicked="OnVerHabitacionesClicked" BackgroundColor="{AppThemeBinding Light=#E4F1EB, Dark=#263E35}" TextColor="{AppThemeBinding Light=#183F35, Dark=#E7F4EB}" CornerRadius="10" MinimumHeightRequest="44" Padding="10,8" FontSize="13" x:Name="NavDisenoHabitaciones" Grid.Row="0" Grid.Column="0"/>
+          <Button Text="Plano" Clicked="OnVerPlanoClicked" BackgroundColor="{AppThemeBinding Light=#E4F1EB, Dark=#263E35}" TextColor="{AppThemeBinding Light=#183F35, Dark=#E7F4EB}" CornerRadius="10" MinimumHeightRequest="44" Padding="10,8" FontSize="13" x:Name="NavDisenoPlano" Grid.Row="0" Grid.Column="1"/>
+          <Button Text="Temporizador" Clicked="OnVerTemporizadorClicked" BackgroundColor="{AppThemeBinding Light=#E4F1EB, Dark=#263E35}" TextColor="{AppThemeBinding Light=#183F35, Dark=#E7F4EB}" CornerRadius="10" MinimumHeightRequest="44" Padding="10,8" FontSize="13" x:Name="NavDisenoTemporizador" Grid.Row="1" Grid.Column="0"/>
+          <Button Text="Historial" Clicked="OnVerHistorialClicked" BackgroundColor="{AppThemeBinding Light=#E4F1EB, Dark=#263E35}" TextColor="{AppThemeBinding Light=#183F35, Dark=#E7F4EB}" CornerRadius="10" MinimumHeightRequest="44" Padding="10,8" FontSize="13" x:Name="NavDisenoHistorial" Grid.Row="1" Grid.Column="1"/>
+        </Grid>
+        <Label Text="Configuración" FontAttributes="Bold" FontSize="13" TextColor="{AppThemeBinding Light=#4D6359, Dark=#B3C9BD}" Margin="0,8,0,0"/>
+        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto" ColumnSpacing="8" RowSpacing="8">
+          <Button Text="Recordatorios" Clicked="OnVerRecordatoriosClicked" BackgroundColor="{AppThemeBinding Light=#E4F1EB, Dark=#263E35}" TextColor="{AppThemeBinding Light=#183F35, Dark=#E7F4EB}" CornerRadius="10" MinimumHeightRequest="44" Padding="10,8" FontSize="13" x:Name="NavDisenoRecordatorios" Grid.Row="0" Grid.Column="0"/>
+          <Button Text="Respaldos" Clicked="OnVerRespaldosClicked" BackgroundColor="{AppThemeBinding Light=#E4F1EB, Dark=#263E35}" TextColor="{AppThemeBinding Light=#183F35, Dark=#E7F4EB}" CornerRadius="10" MinimumHeightRequest="44" Padding="10,8" FontSize="13" x:Name="NavDisenoRespaldos" Grid.Row="0" Grid.Column="1"/>
+        </Grid>
+        <Label Text="Apariencia" FontAttributes="Bold" FontSize="13" TextColor="{AppThemeBinding Light=#4D6359, Dark=#B3C9BD}" Margin="0,8,0,0"/>
+        <Button Text="Tema: sistema" Clicked="OnCambiarTemaDisenoClicked" BackgroundColor="{AppThemeBinding Light=#E4F1EB, Dark=#263E35}" TextColor="{AppThemeBinding Light=#183F35, Dark=#E7F4EB}" CornerRadius="10" MinimumHeightRequest="44" x:Name="TemaDisenoButton"/>
+        <Label Text="Pulsa para alternar entre sistema, claro y oscuro." FontSize="12" TextColor="{AppThemeBinding Light=#4D6359, Dark=#B3C9BD}"/>
+      </VerticalStackLayout>
+    </ScrollView>
+  </Grid>
+</ContentPage>

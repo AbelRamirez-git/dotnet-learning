@@ -61,6 +61,6 @@ This is a conceptual diagram, not exact SQL DDL. Tasks refer to rooms by name; h
 | Non-exact Android alarm | Avoid special exact-alarm access; timing may vary |
 | Separate test project | Run domain and persistence tests without a mobile UI |
 
-## Scheduling sample
+## Scheduling logic
 
-The next reminder is calculated as the next strictly future occurrence of a local wall-clock time. This pure function receives the current time as an argument, making tests deterministic. It rejects times outside a single day. It does not resolve time-zone changes or daylight-saving ambiguities by itself; those require platform-level validation.
+The production service `Nido/Services/RecordatorioHorario.cs` calculates the next reminder as the next strictly future occurrence of a local wall-clock time. This pure function receives the current time as an argument, making tests deterministic. It rejects times outside a single day. It does not resolve time-zone changes or daylight-saving ambiguities by itself; those require platform-level validation.

@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <IsTestProject>true</IsTestProject>
+    <IsPackable>false</IsPackable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.0.1" />
+    <PackageReference Include="xunit.v3" Version="3.2.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" PrivateAssets="all" />
+    <PackageReference Include="sqlite-net-pcl" Version="1.11.285" />
+  </ItemGroup>
+  <!-- Compilar los archivos originales: no copiamos ni reimplementamos la lógica probada. -->
+  <ItemGroup>
+    <Compile Include="../Nido/Models/TareaHogar.cs" Link="Produccion/Models/TareaHogar.cs" />
+    <Compile Include="../Nido/Models/RegistroLimpieza.cs" Link="Produccion/Models/RegistroLimpieza.cs" />
+    <Compile Include="../Nido/Models/HabitacionHogar.cs" Link="Produccion/Models/HabitacionHogar.cs" />
+    <Compile Include="../Nido/Models/ZonaPlano.cs" Link="Produccion/Models/ZonaPlano.cs" />
+    <Compile Include="../Nido/Models/RespaldoNido.cs" Link="Produccion/Models/RespaldoNido.cs" />
+    <Compile Include="../Nido/Services/ITareasDatabase.cs" Link="Produccion/Services/ITareasDatabase.cs" />
+    <Compile Include="../Nido/ViewModels/MainPageViewModel.cs" Link="Produccion/ViewModels/MainPageViewModel.cs" />
+    <Compile Include="../Nido/ViewModels/ResumenDashboard.cs" Link="Produccion/ViewModels/ResumenDashboard.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../Nido/Services/RecordatorioHorario.cs" Link="Produccion/Services/RecordatorioHorario.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../Nido/Services/TareasDatabase.cs" Link="Produccion/Services/TareasDatabase.cs" />
+  </ItemGroup>
+</Project>

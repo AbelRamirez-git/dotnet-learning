@@ -1,0 +1,31 @@
+name: Nido | .NET tests
+on:
+  push:
+    branches: [main]
+    paths: ['projects/nido/**', '.github/workflows/nido-ci.yml']
+  pull_request:
+    paths: ['projects/nido/**', '.github/workflows/nido-ci.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Restore dependencies
+        run: dotnet restore projects/nido/Nido.Tests/Nido.Tests.csproj
+      - name: Run unit and SQLite integration tests
+        run: dotnet test projects/nido/Nido.Tests/Nido.Tests.csproj -c Release --no-restore --logger "trx;LogFileName=nido.trx" --results-directory TestResults
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nido-test-results
+          path: TestResults/*.trx
+          if-no-files-found: warn
+          retention-days: 14

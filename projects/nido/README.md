@@ -1,54 +1,76 @@
 # Nido — Household Task Management
 
-**C# · .NET 10 · .NET MAUI · SQLite · MVVM · xUnit**
+![Platform](https://img.shields.io/badge/.NET-10-512BD4) ![UI](https://img.shields.io/badge/UI-MAUI-08786A) ![Database](https://img.shields.io/badge/Database-SQLite-003B57) ![Release](https://img.shields.io/badge/Release-2.0.0--rc-orange)
 
-Nido is an offline-first household organization application for managing recurring routines, tracking completed work and reviewing activity over time.
+Offline-first household organization application built with C#, .NET MAUI and SQLite. Nido manages recurring routines, records completion history and provides a calendar and activity dashboard. This portfolio edition contains the application source, the xUnit test project and a fictional demonstration map. The user interface is in Spanish.
 
-**Project status:** portfolio case study of a locally validated application; version 2.0 is a release candidate. This directory contains technical documentation and an executable excerpt of the scheduling logic, not the complete MAUI application.
+## Features
 
-## Product capabilities
-
-| Module | Capability |
+| Area | Functionality |
 |---|---|
-| Task management | Create, edit, complete and reschedule recurring tasks |
-| Planning | Due dates, agenda, calendar and overdue indicators |
-| Spaces | Configurable rooms and interactive zone associations |
-| Activity | Cleaning history, session timing and summary metrics |
-| Persistence | Local SQLite storage and transactional JSON backup/restore |
-| Reminders | Configurable daily Android reminder; Windows preview |
-| Presentation | Grouped navigation and light/dark themes |
+| Planning | One-time and recurring tasks, due dates, agenda and calendar |
+| Household spaces | Configurable rooms and interactive demonstration map |
+| Activity | Completion history, session timing and summary statistics |
+| Persistence | Local SQLite, JSON export and transactional restore |
+| Reminders | Daily Android notification scheduling; Windows preview |
+| Appearance | Grouped navigation, light, dark and system themes |
 
-## Engineering highlights
+## Architecture
 
-- Incremental MVVM refactoring, observable state and commands.
-- Dependency injection with an interface-based persistence service.
-- Transactional completion and restoration, preserving record identifiers.
-- Date-based scheduling isolated from platform-specific notification delivery.
-- Automated unit and SQLite integration testing.
-
-## Evidence and source
-
-| Resource | Description |
-|---|---|
-| [Architecture](docs/ARCHITECTURE.md) | Components, data relationships and design trade-offs |
-| [Quality and release status](docs/QUALITY.md) | Validation evidence, limitations and release criteria |
-| [Scheduling sample](sample/RecordatorioHorario.cs) | Actual platform-independent scheduling logic |
-| [xUnit tests](sample/RecordatorioHorarioTests.cs) | Seven parameterized cases covering boundaries and invalid input |
-
-Run the standalone sample with the .NET 10 SDK, from the repository root:
-
-```sh
-dotnet test projects/nido/sample/Nido.Scheduling.Tests.csproj -c Release
+```mermaid
+flowchart TD
+    View[MAUI XAML and code-behind] --> VM[MainPageViewModel]
+    VM --> Contract[ITareasDatabase]
+    Contract --> DB[TareasDatabase]
+    DB --> SQLite[(SQLite)]
+    VM --> Dashboard[ResumenDashboard]
+    View --> Reminders[RecordatoriosService]
+    Reminders --> Schedule[RecordatorioHorario]
+    Reminders --> Android[Android native notifications]
 ```
 
-This sample does not require MAUI, Android SDK or access to personal data. It does not test notification delivery.
+Incremental MVVM, constructor injection, observable collections and commands. Navigation, map rendering and timer presentation still use code-behind. Transactional persistence preserves historical records and identifiers during backup restoration.
 
-## Validation
+## Repository structure
 
-The developer reported 52 passing automated tests and successful Windows functional checks and Android compilation for v1.7. These are local results for the full project, not a coverage percentage or a result independently reproduced by this repository. Android installation, notification delivery and signed release verification remain open.
+```text
+Nido/          MAUI application (models, services, views and platform code)
+Nido.Tests/    xUnit unit and SQLite integration tests
+docs/          Architecture, user guide and release validation
+```
 
-## Project context
+## Run locally
 
-Personal engineering learning project developed iteratively with AI-assisted implementation and documentation, local compilation, debugging and functional validation. No commercial deployment or employment experience is claimed.
+Install the .NET 10 SDK and appropriate MAUI workloads. Windows development requires Windows; Android development requires a compatible Android SDK and JDK. From the repository root:
 
-The portfolio contains no personal records, residential plans, signing keys or production APK. No open-source license is granted by this case study.
+```powershell
+dotnet test projects/nido/Nido.Tests/Nido.Tests.csproj -c Release
+dotnet build projects/nido/Nido/Nido.csproj -f net10.0-windows10.0.19041.0
+dotnet run --project projects/nido/Nido/Nido.csproj -f net10.0-windows10.0.19041.0
+```
+
+Android build from a configured development environment:
+
+```powershell
+dotnet build projects/nido/Nido/Nido.csproj -f net10.0-android
+```
+
+## Quality and release status
+
+The developer reported 52 passing automated tests, Windows functional regression checks and successful Android compilation for v1.7. These are local results, not a coverage percentage. Version 2.0.0 remains a release candidate: rerun the suite for the portfolio edition and verify signed Release installation and real Android notification delivery before claiming production readiness.
+
+See [quality and release status](docs/QUALITY.md) and [release checklist](docs/RELEASE.md). The tests link to production C# files and use temporary SQLite databases; they do not require a MAUI UI or emulator.
+
+## Documentation
+
+- [Technical architecture](docs/ARCHITECTURE.md) (English)
+- [Architecture and data model](docs/ARQUITECTURA.md) (Spanish)
+- [User guide](docs/MANUAL.md) (Spanish)
+- [Release checklist](docs/RELEASE.md) (Spanish)
+- [Version history](CHANGELOG.md)
+
+## Privacy and limitations
+
+The demo map is fictional. The repository excludes personal records, local databases, backups, production APKs, signing credentials and generated build output. The portfolio edition uses platform fonts rather than redistributing template font assets. Backups are not encrypted; preferences are device-local; unfinished timer sessions are not persisted. Android non-exact reminders may be delayed. iOS and Mac Catalyst template targets have not been validated.
+
+Personal engineering learning project, developed iteratively with AI-assisted implementation, documentation and local validation. No commercial deployment or employment experience is claimed. No open-source license is granted by this publication.

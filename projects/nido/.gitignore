@@ -1,0 +1,43 @@
+# Build / tooling
+**/bin/
+**/obj/
+.vs/
+.vscode/
+**/TestResults/
+*.user
+*.suo
+*.binlog
+*.trx
+*.log
+# Signing and secrets
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.pem
+*.key
+*.snk
+.env
+.env.*
+*password*.txt
+*secret*.json
+# Personal data and artifacts
+*.db
+*.db3
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+*.db3-wal
+*.db3-shm
+*.sqlite-wal
+*.sqlite-shm
+*.apk
+*.aab
+*.zip
+nido_respaldo*.json
+respaldo_nido*.json
+**/Nido_Respaldos/
+**/Nido_Distribucion/
+**/Respaldo_codigo_*/
+**/Nido_v*_archivos/
